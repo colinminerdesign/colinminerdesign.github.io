@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 (function(){var r=document.documentElement;r.classList.add('loading','has-loader');
-setTimeout(function(){r.classList.remove('loading','has-loader');},8000);})();
+setTimeout(function(){r.classList.remove('loading','has-loader');},20000);})();
 </script>
 <title>Colin Miner — Graphic Designer</title>
 <meta name="description" content="Portfolio of Colin Miner, graphic designer.">
@@ -508,6 +508,34 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <div class="loader" aria-hidden="true"><div class="stack"><div class="mark"><svg class="base" viewBox="0 0 634 329" fill="none"><path d="M414.282 152.648C413.959 152.994 412.906 152.602 413.045 152.149C429.081 100.442 465.326 13.9678 468.231 6.64701L404.216 7.01574C329.397 94.5887 256.385 188.522 190.703 216.553C148.08 234.744 110.567 225.303 111.973 178.29C113.379 131.277 167.397 64.545 195.474 64.545C223.551 64.545 206.209 114.001 206.209 114.001L313.592 45.9396C313.592 45.9396 315.359 33.8177 318.287 15.3582C321.099 -2.34843 143.746 -38.8986 31.1765 143.484C-10.9084 211.698 -3.90829 257.098 14.464 287.003C36.5706 322.993 76.4502 331.919 115.446 327.018C154.434 322.117 170.317 311.677 194.114 299.171C228.761 280.965 260.619 257.882 288.773 230.696L325.97 194.775C326.9 193.876 328.383 194.96 327.807 196.12L277.231 322.609C275.51 325.897 278.845 329.545 282.272 328.124L356.783 296.575C356.868 296.544 356.937 296.49 356.991 296.429L437.487 196.419C437.818 195.989 438.486 196.396 438.256 196.888L420.091 289.039C418.662 292.112 421.712 295.423 424.824 294.071L625.89 163.111L633.785 115.905L532.607 169.264C531.131 170.193 529.387 168.542 530.232 167.013C585.28 66.6729 621.41 15.5503 625.767 6.96196L551.11 6.30901L414.635 152.425" fill="#fff"/></svg><svg class="fill" viewBox="0 0 634 329" fill="none"><path d="M414.282 152.648C413.959 152.994 412.906 152.602 413.045 152.149C429.081 100.442 465.326 13.9678 468.231 6.64701L404.216 7.01574C329.397 94.5887 256.385 188.522 190.703 216.553C148.08 234.744 110.567 225.303 111.973 178.29C113.379 131.277 167.397 64.545 195.474 64.545C223.551 64.545 206.209 114.001 206.209 114.001L313.592 45.9396C313.592 45.9396 315.359 33.8177 318.287 15.3582C321.099 -2.34843 143.746 -38.8986 31.1765 143.484C-10.9084 211.698 -3.90829 257.098 14.464 287.003C36.5706 322.993 76.4502 331.919 115.446 327.018C154.434 322.117 170.317 311.677 194.114 299.171C228.761 280.965 260.619 257.882 288.773 230.696L325.97 194.775C326.9 193.876 328.383 194.96 327.807 196.12L277.231 322.609C275.51 325.897 278.845 329.545 282.272 328.124L356.783 296.575C356.868 296.544 356.937 296.49 356.991 296.429L437.487 196.419C437.818 195.989 438.486 196.396 438.256 196.888L420.091 289.039C418.662 292.112 421.712 295.423 424.824 294.071L625.89 163.111L633.785 115.905L532.607 169.264C531.131 170.193 529.387 168.542 530.232 167.013C585.28 66.6729 621.41 15.5503 625.767 6.96196L551.11 6.30901L414.635 152.425" fill="#fff"/></svg></div><p class="status"><span class="roll"><span class="line"><span class="tx"><i class="sl">/</i>Loading Branding</span></span><span class="line"><span class="tx"><i class="sl">/</i>Loading Motion graphics</span></span><span class="line"><span class="tx"><i class="sl">/</i>Loading Systems</span></span><span class="line"><span class="tx"><i class="sl">/</i>Loading Typography</span></span></span></p></div></div>
+<script>
+(function(){
+  var root=document.documentElement, L=document.querySelector('.loader');
+  if(!L) return;
+  function cleanup(){root.classList.remove('has-loader'); if(L.parentNode) L.parentNode.removeChild(L);}
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){root.classList.remove('loading'); cleanup(); return;}
+  var lines=L.querySelectorAll('.roll .line'), idx=-1, start=performance.now(), dur=2000, loaded=document.readyState==='complete', finished=false;
+  window.addEventListener('load',function(){loaded=true;});
+  function setWord(i){
+    if(i===idx) return; idx=i;
+    for(var j=0;j<lines.length;j++){lines[j].classList.toggle('past',j<i); lines[j].classList.toggle('now',j===i);}
+  }
+  function finish(){
+    if(finished) return; finished=true;
+    L.style.setProperty('--p',1); L.classList.add('done');
+    setTimeout(function(){root.classList.remove('loading');},450);
+    setTimeout(cleanup,1500);
+  }
+  function tick(now){
+    var t=Math.min(1,(now-start)/dur), n=Math.round((1-Math.pow(1-t,3))*100);
+    if(!loaded&&n>99) n=99;
+    L.style.setProperty('--p',n/100); setWord(Math.min(lines.length-1,Math.floor(t*lines.length)));
+    if(t>=1&&loaded){setTimeout(finish,150);} else {requestAnimationFrame(tick);}
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
 
 <div class="barbg" aria-hidden="true"></div>
 <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -873,33 +901,7 @@ html,body{overflow-x:clip}
   },{passive:true});
 })();
 </script>
-<script>
-(function(){
-  var root=document.documentElement, L=document.querySelector('.loader');
-  if(!L) return;
-  function cleanup(){root.classList.remove('has-loader'); if(L.parentNode) L.parentNode.removeChild(L);}
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){root.classList.remove('loading'); cleanup(); return;}
-  var lines=L.querySelectorAll('.roll .line'), idx=-1, start=performance.now(), dur=2000, loaded=document.readyState==='complete', finished=false;
-  window.addEventListener('load',function(){loaded=true;});
-  function setWord(i){
-    if(i===idx) return; idx=i;
-    for(var j=0;j<lines.length;j++){lines[j].classList.toggle('past',j<i); lines[j].classList.toggle('now',j===i);}
-  }
-  function finish(){
-    if(finished) return; finished=true;
-    L.style.setProperty('--p',1); L.classList.add('done');
-    setTimeout(function(){root.classList.remove('loading');},450);
-    setTimeout(cleanup,1500);
-  }
-  function tick(now){
-    var t=Math.min(1,(now-start)/dur), n=Math.round((1-Math.pow(1-t,3))*100);
-    if(!loaded&&n>99) n=99;
-    L.style.setProperty('--p',n/100); setWord(Math.min(lines.length-1,Math.floor(t*lines.length)));
-    if(t>=1&&loaded){setTimeout(finish,150);} else {requestAnimationFrame(tick);}
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
+
 <script>
 (function(){
   var root=document.documentElement;
