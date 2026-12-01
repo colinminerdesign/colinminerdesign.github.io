@@ -227,7 +227,7 @@ footer>.sf.line-in::before{transform:scaleX(1);transition:transform 1.4s cubic-b
 
 
 /* Loading screen */
-.loader{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#f0f0ee;place-items:center;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.loader{display:none;position:fixed;inset:0;z-index:10000;background:#000;color:#f0f0ee;place-items:center;transition:transform .9s cubic-bezier(.76,0,.24,1)}
 html.has-loader .loader{display:grid}
 .loader.done{transform:translateY(-100%)}
 .loader .stack{display:flex;flex-direction:column;align-items:center;transform:translateY(calc(var(--p,0) * -48px));animation:loader-up 1.3s cubic-bezier(.16,.8,.24,1) backwards}
